@@ -8,14 +8,13 @@ env/
 __pycache__/
 *.py[cod]
 
-# Large MRI datasets
+# MRI datasets
 dataset/
 *.nii
 *.nii.gz
 *.dcm
-
-# Generated results
-results/
+*.mnc
+*.zip
 
 # Model checkpoints
 *.pth
@@ -25,4 +24,29 @@ results/
 
 # IDE files
 .vscode/
-"@ | Set-Content .gitignore
+
+# Credentials
+.env
+.env.*
+
+# Subject-level medical data
+evaluation/all_subjects_audit.csv
+evaluation/anatomical_alignment/
+evaluation/baseline_comparison/subject_metrics.csv
+evaluation/final_test_results/test_subject_metrics.csv
+evaluation/final_test_results/visualizations/
+evaluation/intensity_diagnostics/
+evaluation/registration_diagnostics/
+evaluation/visualizations/
+
+# MRI visualizations
+results/**/*.png
+results/**/*.jpg
+results/**/*.jpeg
+"@ | Set-Content -Path .gitignore -Encoding utf8
+# Subject-specific preprocessing and registration results
+results/dataset_file_list.txt
+results/dicom_conversion_report.csv
+results/preprocessing_qc_report_*.csv
+results/registration_test/
+results/unicode_check.txt
