@@ -78,7 +78,27 @@ All core ML pipeline components—data preprocessing, HarP label registration, 1
 | Documentation stubs (`documentation/*.md`) | Planned | Currently empty placeholder files |
 | FastAPI backend, MySQL database & Flutter app | Planned | `app/app.py` is an empty placeholder; mobile/backend work has not started |
 
-> **Note:** The previous README listed provisional team completion estimates summing to ~25%. Those estimates reflected an earlier milestone prior to completing 100-subject preprocessing, 50-epoch V2/V3 training runs, and held-out test evaluation, and have been superseded by the stage-by-stage status table above.
+### Member-wise and Overall Project Completion
+
+> **Note:** The percentages below are **provisional estimates** reflecting implemented repository milestones (not automatically computed from Git commits or formal assessment, and adjustable by the team). Pipeline completion does **not** imply high segmentation accuracy—current baseline held-out test Dice is **0.1430** (`V2_DiceCE`) / **0.1415** (`V3_DiceFocal`).
+
+| Member | Main Responsibility | Previous Estimate | Provisional Estimate | Basis in Current Repository |
+|---|---|---:|---:|---|
+| Member 1 | ADNI preprocessing, HarP registration, normalization, dataset split & QC | 60% | **80%** | 100 matched subjects normalized, audited (`100/100 OK`), QC plotted, and split (`70/15/15`, zero overlap); HarP registration alignment refinement still open |
+| Member 2 | 3D U-Net, MONAI dataloader, training, validation & diagnostics | 40% | **75%** | V1 (10 ep), V2 (`DiceCELoss`, 50 ep), and V3 (`DiceFocalLoss`, 50 ep) trained end-to-end with checkpoints, sliding-window validation, and diagnostics; modular refactor and improved model still pending |
+| Member 3 | Model improvement, tuning, augmentation & segmentation refinement | 0% | **25%** | `DiceFocalLoss` (V3) and threshold analysis (`0.3` vs `0.5`) completed; V4 (`train_unet_v4.py`) drafted (not yet run); registration fix, ROI localization, and tuning pending |
+| Member 4 | Final evaluation, comparison, visualization & documentation | 0% | **60%** | Validation & held-out test metrics (`n=15`), 5 tracked charts, 15 local 3-plane test plots, and updated README complete; expanded surface/volume metrics, final report, and optional backend/app integration pending |
+| **Overall** | **Average across the four member areas** | **25%** | **60%** | `(80% + 75% + 25% + 60%) ÷ 4 = 60%` |
+
+```mermaid
+xychart-beta
+    title "Project Completion by Member (Provisional)"
+    x-axis ["Member 1", "Member 2", "Member 3", "Member 4", "Overall"]
+    y-axis "Completion (%)" 0 --> 100
+    bar [80, 75, 25, 60, 60]
+```
+
+*Each bar represents estimated milestone completion out of 100% for the ML research pipeline. Overall is the equal-weighted average of the four member estimates. Update these values whenever team milestones change.*
 
 ---
 
